@@ -1,0 +1,84 @@
+import random
+import time
+import os
+
+# --------- GAME DATA ---------
+GAME_NAME = "🔥 SURYA BATTLE 🔥"
+
+CHARACTERS = {
+    "Adam": {"boost": 0},
+    "Surya": {"boost": 15},
+    "Blaze": {"boost": 10}
+}
+
+player = {
+    "name": "Player1",
+    "character": "Adam",
+    "level": 1,
+    "rank": "Bronze",
+    "diamonds": 500,
+    "wins": 0
+}
+
+# --------- UTILS ---------
+def clear():
+    os.system("cls" if os.name == "nt" else "clear")
+
+def slow(text):
+    for c in text:
+        print(c, end="", flush=True)
+        time.sleep(0.03)
+    print()
+
+# --------- START SCREEN ---------
+def start_screen():
+    clear()
+    print("===================================")
+    print("        🔥 SURYA BATTLE 🔥")
+    print("===================================")
+    slow("Loading...")
+    time.sleep(1)
+
+# --------- RANK SYSTEM ---------
+def update_rank():
+    lvl = player["level"]
+    if lvl < 10:
+        player["rank"] = "Bronze"
+    elif lvl < 25:
+        player["rank"] = "Silver"
+    elif lvl < 50:
+        player["rank"] = "Gold"
+    else:
+        player["rank"] = "🔥 HEROIC 🔥"
+
+# --------- PLAY MATCH ---------
+def play_match():
+    clear()
+    char = player["character"]
+    boost = CHARACTERS[char]["boost"]
+
+    print(f"Character: {char}")
+    print("Match starting...")
+    time.sleep(1)
+
+    chance = 40 + boost
+    roll = random.randint(1, 100)
+
+    if roll <= chance:
+        slow("🏆 BOOYAH! You won the match!")
+        player["wins"] += 1
+        player["level"] += 3
+        player["diamonds"] += 200
+    else:
+        slow("💀 Eliminated! Better luck next time.")
+        player["level"] += 1
+
+    update_rank()
+    input("\nPress Enter to continue...")
+
+# --------- STORE ---------
+def store():
+    clear()
+    print("🛒 STORE")
+    print("1. Unlock Surya (300 💎)")
+    print("2. Unlock Blaze (200 💎)")
